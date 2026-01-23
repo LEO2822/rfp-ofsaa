@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
+import React from "react";
 import { Inter, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import "github-markdown-css/github-markdown.css";
-import "highlight.js/styles/github.css";
 
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["500"],
+  weight: ["400", "500", "600", "700"],
 });
 
 const geistMono = Geist_Mono({
@@ -16,20 +15,23 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Markdown Editor",
-  description: "VSCode-style markdown editor",
+  title: "SensAi - AI-Powered Document Processing Platform",
+  description: "Streamline your workflow with AI-powered document analysis, Excel processing, and professional document generation tools.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+};
+
+interface RootLayoutProps {
   children: React.ReactNode;
-}>) {
+}
+
+export default function RootLayout({ children }: Readonly<RootLayoutProps>) {
   return (
     <html lang="en">
-      <body
-        className={`${inter.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className={`${inter.variable} ${geistMono.variable} antialiased`}>
         {children}
       </body>
     </html>
